@@ -1,0 +1,433 @@
+/* Kompas mobile login */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    background: #0B0B0B !important;
+    color: #FFFFFF !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* ---- Hide all CAS chrome ---- */
+header,
+#app-bar,
+#drawerButton,
+.cas-brand,
+.mdc-top-app-bar,
+nav,
+#app-drawer,
+.mdc-drawer-scrim,
+footer,
+.cas-footer,
+#copyright,
+#poweredBy,
+.version,
+#loginsidebar,
+#logindrawer,
+#sidebar,
+.sidebar-content,
+.loginsidebar,
+#pmlinks,
+.pm-links,
+.service-ui,
+#serviceui,
+#servicedesc,
+#cas-notifications-menu,
+#cas-notification-dialog,
+#x509Login,
+#webauthnLoginPanel,
+#selectIdentityProvider,
+hr {
+    display: none !important;
+}
+
+/* ---- Full-viewport centering ---- */
+.mdc-drawer-app-content {
+    background: transparent !important;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+main#main-content {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    min-height: 100vh !important;
+    width: 100% !important;
+    padding: 56px 24px 24px !important;
+    max-width: 100% !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
+}
+
+/* ---- Card ---- */
+.mdc-card,
+.mdc-card-content,
+.card {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    max-width: 420px !important;
+    width: 100% !important;
+    flex-grow: 0 !important;
+}
+
+#content,
+#content > .d-flex,
+#content > .d-flex > .d-flex {
+    width: 100% !important;
+    max-width: 420px !important;
+    background: transparent !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
+#loginForm.login-section,
+.login-section,
+.login-form,
+.card-body,
+.form-wrapper {
+    background: transparent !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
+.mdc-card::before,
+.mdc-card::after,
+.mdc-card-content::before,
+.mdc-card-content::after,
+.card::before,
+.card::after,
+#loginForm::before,
+#loginForm::after {
+    display: none !important;
+    content: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.card-body,
+.login-form {
+    padding: 0 !important;
+}
+
+#loginForm {
+    width: 100% !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+}
+
+/* ---- Branding ---- */
+.assistance-branding {
+    text-align: left;
+    margin-bottom: 0;
+}
+
+.assistance-title {
+    font-size: 36px;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin: 0;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+}
+
+.assistance-subtitle {
+    font-size: 20px;
+    font-weight: 700;
+    color: #E6E6E6;
+    margin: 6px 0 0;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.assistance-helper {
+    color: #B8B8B8 !important;
+    font-size: 16px;
+    line-height: 1.45;
+    margin: 12px 0 0;
+}
+
+.assistance-divider {
+    width: 100%;
+    height: 1px;
+    background: #2B2B2B;
+    margin: 24px 0;
+    border: 0;
+}
+
+/* ---- Hide "Enter your Username and Password" heading ---- */
+#login-form-controls > h2,
+#login-form-controls h2,
+.text-center h2,
+h2.text-center {
+    display: none !important;
+}
+
+/* ---- loginform outer wrapper ---- */
+.d-flex.flex-column.justify-content-between.m-auto {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* ---- Form group spacing ---- */
+.cas-field.form-group,
+.kompas-field {
+    margin-bottom: 12px !important;
+}
+
+.kompas-login-form,
+.kompas-login-form form,
+#fm1 {
+    width: 100% !important;
+    background: transparent !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
+.kompas-field {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+}
+
+.kompas-field-label {
+    display: block;
+    color: #E8E8E8;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 6px;
+}
+
+.kompas-input {
+    width: 100%;
+    height: 48px;
+    padding: 0;
+    color: #FFFFFF;
+    caret-color: #FFFFFF;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #888888;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: 16px;
+    outline: none;
+}
+
+.kompas-input:focus {
+    border-bottom-color: #E8E8E8;
+}
+
+.kompas-button {
+    width: 100%;
+    min-height: 58px;
+    margin-top: 22px;
+    background: #FFFFFF;
+    color: #111111;
+    border: 0;
+    border-radius: 4px;
+    box-shadow: none;
+    font-size: 18px;
+    font-weight: 500;
+    text-transform: none;
+}
+
+.kompas-error {
+    color: #FFB8B8;
+    font-size: 14px;
+    margin: 0 0 14px;
+}
+
+.kompas-error p {
+    margin: 0;
+}
+
+/* ---- MDC outlined fields ---- */
+.mdc-text-field {
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    display: block !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+}
+
+.mdc-text-field--outlined {
+    background: transparent !important;
+    border-radius: 0 !important;
+}
+
+.mdc-text-field__input {
+    color: #FFFFFF !important;
+    caret-color: #FFFFFF !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid #888888 !important;
+    border-radius: 0 !important;
+    font-size: 16px !important;
+    height: 48px !important;
+    padding: 0 !important;
+    margin-top: 6px !important;
+    box-shadow: none !important;
+}
+
+.mdc-floating-label {
+    position: static !important;
+    display: block !important;
+    transform: none !important;
+    color: #E8E8E8 !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+    pointer-events: none !important;
+}
+
+.mdc-floating-label--float-above {
+    transform: none !important;
+    color: #E8E8E8 !important;
+}
+
+.mdc-notched-outline__leading,
+.mdc-notched-outline__notch,
+.mdc-notched-outline__trailing {
+    display: none !important;
+    border: 0 !important;
+}
+
+.mdc-text-field--focused .mdc-notched-outline__leading,
+.mdc-text-field--focused .mdc-notched-outline__notch,
+.mdc-text-field--focused .mdc-notched-outline__trailing {
+    display: none !important;
+}
+
+.mdc-text-field--focused .mdc-text-field__input,
+.mdc-text-field__input:focus {
+    border-color: #4D7C50 !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* ---- Hide all inline validation messages ---- */
+.invalid-feedback,
+.mdc-text-field-helper-line,
+.mdc-text-field-helper-text,
+#usernameValidationMessage,
+#passwordValidationMessage,
+.caps-warn {
+    display: none !important;
+}
+
+/* ---- Server-side error panel (shown only on auth failure) ---- */
+.alert-danger,
+.banner-danger,
+#loginErrorsPanel {
+    background-color: #2D1515 !important;
+    border: 1px solid #6B2020 !important;
+    border-radius: 10px !important;
+    color: #FFB0B0 !important;
+    padding: 12px 16px !important;
+    margin-bottom: 16px !important;
+    font-size: 14px !important;
+}
+
+.alert-danger h2,
+.banner-danger h2 {
+    color: #FFB0B0 !important;
+    font-size: 14px !important;
+    margin: 0 0 4px !important;
+}
+
+/* ---- Hide all other sections ---- */
+.cas-field.form-check,
+#authnSourceSection,
+section.cas-field:has(> div:empty) {
+    display: none !important;
+}
+
+/* ---- Reveal password button — stays minimal ---- */
+.reveal-password,
+.reveal-password.mdc-button,
+.reveal-password.mdc-button--unelevated {
+    background: transparent !important;
+    color: #7C847C !important;
+    border: none !important;
+    box-shadow: none !important;
+    min-width: 0 !important;
+    width: auto !important;
+    padding: 8px 12px !important;
+    margin-top: 21px !important;
+}
+
+.reveal-password .mdi,
+.reveal-password .fas {
+    color: #7C847C !important;
+    font-size: 18px !important;
+}
+
+/* ---- Submit button ---- */
+.mdc-button.mdc-button--raised {
+    background-color: #FFFFFF !important;
+    color: #111111 !important;
+    border: none !important;
+    border-radius: 4px !important;
+    width: 100% !important;
+    min-height: 58px !important;
+    font-size: 18px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    box-shadow: none !important;
+    filter: none !important;
+    margin-top: 18px !important;
+    text-transform: none !important;
+    transition: background-color 0.15s ease, opacity 0.15s ease !important;
+}
+
+.mdc-button.mdc-button--raised .mdc-button__label {
+    color: #111111 !important;
+    text-transform: none !important;
+}
+
+/* Hide any icon inside the submit button */
+.mdc-button.mdc-button--raised .mdi,
+.mdc-button.mdc-button--raised .fas,
+.mdc-button.mdc-button--raised .fa {
+    display: none !important;
+}
+
+.mdc-button.mdc-button--raised:hover {
+    background-color: #F1F1F1 !important;
+}
+
+.mdc-button.mdc-button--raised:disabled,
+.mdc-button.mdc-button--raised[disabled] {
+    background-color: #FFFFFF !important;
+    color: #111111 !important;
+    opacity: 0.64 !important;
+}
+
+/* ---- Kompass registration hint ---- */
+.kompass-hint {
+    display: none !important;
+}

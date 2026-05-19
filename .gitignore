@@ -1,0 +1,35 @@
+# Maven / Java build output
+target/
+build/
+out/
+*.class
+*.war
+*.jar
+*.ear
+
+# Gradle wrapper/runtime files if this project is opened by Gradle tooling
+.gradle/
+
+# CAS local runtime/config secrets
+cas-config/*.jwks
+cas-config/*.json
+cas-config/*.key
+cas-config/*.pem
+
+# Logs and temporary runtime state
+logs/
+*.log
+*.pid
+*.tmp
+*.swp
+
+# IDE files
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db

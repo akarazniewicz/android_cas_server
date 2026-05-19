@@ -1,0 +1,55 @@
+server:
+  port: 9000
+  ssl:
+    enabled: false
+  servlet:
+    context-path: /
+
+cas:
+  server:
+    name: http://10.0.2.2:9000
+    prefix: http://10.0.2.2:9000
+
+  tgc:
+    secure: false
+    same-site-policy: Lax
+    pin-to-session: false
+  warning-cookie:
+    secure: false
+
+  service-registry:
+    core:
+      init-from-json: true
+    json:
+      location: classpath:/services
+
+  authn:
+    oauth:
+      access-token:
+        time-to-kill-in-seconds: PT30S
+        max-time-to-live-in-seconds: PT30S
+      refresh-token:
+        time-to-kill-in-seconds: PT30S
+      session-replication:
+        replicate-sessions: true
+        cookie:
+          secure: false
+          same-site-policy: Lax
+
+    accept:
+      name: StaticUsers
+      users: "demo::demo123,dan::dan123"
+
+    oidc:
+      core:
+        issuer: http://10.0.2.2:9000/oidc
+      jwks:
+        file-system:
+          jwks-file: file:${java.io.tmpdir}/cas-demo-keystore.jwks
+
+logging:
+  level:
+    org.apereo.cas: INFO
+    org.apereo.cas.support.oauth: DEBUG
+    org.apereo.cas.oidc: DEBUG
+    org.thymeleaf: WARN

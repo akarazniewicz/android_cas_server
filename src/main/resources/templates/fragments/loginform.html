@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+<div th:fragment="loginform" class="kompas-login-form">
+    <form method="post" id="fm1" th:object="${credential}" action="login" onsubmit="loginFormSubmission();">
+        <div id="loginErrorsPanel" class="kompas-error" th:if="${#fields.hasErrors('*')}" role="alert">
+            <p th:each="err : ${#fields.errors('*')}" th:utext="${err + ' '}">Authentication error</p>
+        </div>
+
+        <label class="kompas-field" for="username"
+               th:if="${@casThymeleafTemplatesDirector.isLoginFormUsernameInputVisible(#vars)}">
+            <span class="kompas-field-label" th:utext="#{screen.welcome.label.netid}">Uzytkownik</span>
+            <input class="kompas-input" id="username"
+                   type="text"
+                   th:field="*{username}"
+                   autocapitalize="none"
+                   spellcheck="false"
+                   autocomplete="username"
+                   required/>
+        </label>
+
+        <label class="kompas-field" for="password">
+            <span class="kompas-field-label" th:utext="#{screen.welcome.label.password}">Haslo</span>
+            <input class="kompas-input" id="password"
+                   type="password"
+                   th:field="*{password}"
+                   autocomplete="current-password"
+                   required/>
+        </label>
+
+        <input type="hidden" name="execution" th:value="${flowExecutionKey}"/>
+        <input type="hidden" name="_eventId" value="submit"/>
+        <input type="hidden" name="geolocation"/>
+        <input type="hidden" name="deviceFingerprint"/>
+        <span th:if="${availableAuthenticationHandlerNames != null && availableAuthenticationHandlerNames.size() == 1}">
+            <input type="hidden" id="source" name="source" th:value="${availableAuthenticationHandlerNames.get(0)}"/>
+        </span>
+        <span th:if="${#strings.equalsIgnoreCase(httpRequestMethod, 'POST')}" th:remove="tag">
+            <span th:each="entry : ${httpRequestInitialPostParameters}" th:remove="tag">
+                <span th:each="entryValue : ${entry.value}" th:remove="tag">
+                    <input type="hidden" th:name="${entry.key}" th:value="${entryValue}"/>
+                </span>
+            </span>
+        </span>
+
+        <button class="kompas-button" type="submit" name="submitBtn" id="submitBtn" accesskey="l">
+            <span th:text="#{screen.welcome.button.login}">Zarejestruj</span>
+        </button>
+
+        <script type="text/javascript" th:if="${recaptchaLoginEnabled == null || !recaptchaLoginEnabled}">
+            if (typeof ClientJS !== 'undefined' && window.jQuery) {
+                let client = new ClientJS();
+                let fingerprint = client.getFingerprint();
+                window.jQuery('[name="deviceFingerprint"]').val(fingerprint);
+            }
+        </script>
+    </form>
+</div>
+</body>
+</html>

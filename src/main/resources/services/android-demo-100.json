@@ -1,0 +1,39 @@
+{
+  "@class": "org.apereo.cas.services.OidcRegisteredService",
+  "clientId": "android-demo-client",
+  "clientSecret": "",
+  "name": "Android Demo App",
+  "id": 100,
+  "evaluationOrder": 1,
+
+  "serviceId": "^(com\\.example\\.devicetrust:/oauth2redirect.*|com\\.example\\.devicetrust://oauth2redirect.*|http://10\\.0\\.2\\.2:9000/smoke/callback.*)$",
+
+  "redirectUris": ["java.util.HashSet", [
+    "http://10.0.2.2:9000/smoke/callback",
+    "com.example.devicetrust:/oauth2redirect",
+    "com.example.devicetrust://oauth2redirect"
+  ]],
+
+  "supportedGrantTypes": ["java.util.HashSet", [
+    "authorization_code",
+    "refresh_token"
+  ]],
+
+  "supportedResponseTypes": ["java.util.HashSet", [
+    "code"
+  ]],
+
+  "scopes": ["java.util.HashSet", [
+    "openid",
+    "profile",
+    "offline_access"
+  ]],
+
+  "requireProofKey": true,
+  "applicationType": "native",
+  "bypassApprovalPrompt": true,
+  "generateRefreshToken": true,
+  "jwtAccessToken": false,
+  "userInfoSigningAlg": "none",
+  "idTokenSigningAlg": "RS256"
+}
