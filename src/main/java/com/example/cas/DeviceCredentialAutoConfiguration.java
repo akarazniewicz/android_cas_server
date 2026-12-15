@@ -40,6 +40,7 @@ import java.security.PublicKey;
 import java.security.SecureRandom;
 import java.security.Signature;
 import java.security.spec.X509EncodedKeySpec;
+import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
@@ -53,7 +54,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class DeviceCredentialAutoConfiguration {
     @Bean
     public DeviceCredentialStore deviceCredentialStore() {
-        return new DeviceCredentialStore();
+        return new DeviceCredentialStore(Clock.systemUTC());
     }
 
     @Bean
@@ -302,6 +303,11 @@ final class DeviceCredentialStore {
     private final SecureRandom random = new SecureRandom();
     private final Map<String, DeviceCredential> credentials = new ConcurrentHashMap<>();
     private final Map<String, DeviceChallenge> challenges = new ConcurrentHashMap<>();
+    private final Clock clock;
+
+    DeviceCredentialStore(Clock clock) {
+        this.clock = clock;
+    }
 
     void register(String subject, String deviceId, String publicKeyBase64) {
         credentials.put(key(subject, deviceId), new DeviceCredential(subject, deviceId, publicKeyBase64));
@@ -312,6 +318,8 @@ final class DeviceCredentialStore {
     }
 
     DeviceChallenge createChallenge(String subject, String deviceId) {
+        Instant now = Instant.now(clock);
+        challenges.values().removeIf(c -> c.expiresAt().isBefore(now));
         byte[] challenge = new byte[32];
         random.nextBytes(challenge);
         DeviceChallenge deviceChallenge = new DeviceChallenge(
@@ -319,7 +327,7 @@ final class DeviceCredentialStore {
             subject,
             deviceId,
             Base64.getEncoder().encodeToString(challenge),
-            Instant.now().plusSeconds(120)
+            now.plusSeconds(120)
         );
         challenges.put(deviceChallenge.challengeId(), deviceChallenge);
         return deviceChallenge;
@@ -328,7 +336,7 @@ final class DeviceCredentialStore {
     boolean verify(String subject, String deviceId, String challengeId, String signatureBase64) {
         DeviceCredential credential = credentials.get(key(subject, deviceId));
         DeviceChallenge challenge = challenges.remove(challengeId);
-        if (credential == null || challenge == null || challenge.expiresAt().isBefore(Instant.now())) {
+        if (credential == null || challenge == null || challenge.expiresAt().isBefore(Instant.now(clock))) {
             return false;
         }
         if (!subject.equals(challenge.subject()) || !deviceId.equals(challenge.deviceId())) {
@@ -346,6 +354,10 @@ final class DeviceCredentialStore {
         } catch (Exception e) {
             return false;
         }
+    }
+
+    int pendingChallengeCount() {
+        return challenges.size();
     }
 
     private String key(String subject, String deviceId) {

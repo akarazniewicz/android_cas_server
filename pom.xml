@@ -124,6 +124,22 @@
             <scope>provided</scope>
         </dependency>
 
+        <!-- JUnit 5 for unit tests (no Spring Boot parent/BOM here, so the version is explicit) -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.14.5</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- AssertJ fluent assertions used by the unit tests -->
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <version>3.27.7</version>
+            <scope>test</scope>
+        </dependency>
+
     </dependencies>
 
     <build>

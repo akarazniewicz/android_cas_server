@@ -1,0 +1,98 @@
+orchestrator:
+  version: 2
+  task_path: .loom/tasks/2026-12-15-challenge-eviction
+  created: "2026-12-15T10:03:23Z"
+  updated: "2026-12-15T10:13:51Z"
+  current_phase: readiness-check
+  completed_phases: [classify, explore, spec, implement, test, review]
+  failed_phases: []
+  options:
+    skip_explore: false
+    skip_review: false
+    auto_pr: true
+  progress:
+    tasks_total: 2
+    tasks_done: 2
+    current_task: null
+
+task:
+  type: bugfix
+  title: "Evict expired device challenges from DeviceCredentialStore"
+  description: "Expired device challenges are never evicted from DeviceCredentialStore"
+  status: in_progress
+  branch: bugfix/challenge-eviction
+  base_branch: main
+
+task_context:
+  verify_command: "mvn -B verify"
+  baseline_green: null
+  tdd_red_confirmed: "src/test/java/com/example/cas/DeviceCredentialStoreTest.java::shouldEvictExpiredChallengesWhenNewChallengeIsCreated"
+
+autonomy:
+  mode: off
+  change_class: null
+  ceiling: null
+  effective: null
+  spec_was_negotiated: true
+  policy: {}
+  decision_record:
+    - "2026-12-15T10:03:23Z classify: no --autonomy flag -> mode off, config not read"
+
+phase_summaries:
+  explore:
+    summary: "Leak confirmed: challenges map is only removed from in verify(); unauthenticated /challenge can grow it unbounded. One file in scope; no tests or test deps exist."
+    decisions: []
+    risks:
+      - "Single-use remove in verify must be preserved (replay protection)"
+      - "Expiry test needs injectable Clock/TTL (conventions: Clock is a spec decision)"
+      - "First test deps must be added to pom; mvn may need network"
+    artifacts: [exploration.md]
+  spec:
+    summary: "Full-mode spec, 6 FRs, 2 groups: G1 Clock seam + count accessor + red reproduction test; G2 purge-on-create."
+    decisions:
+      - {decision: "Purge expired challenges in createChallenge", rationale: "no threads, no HTTP change, bounds growth"}
+      - {decision: "No cap", rationale: "avoid HTTP contract change"}
+      - {decision: "Inject java.time.Clock; package-private pendingChallengeCount()", rationale: "testable expiry and observable eviction"}
+      - {decision: "JUnit 5 + AssertJ only", rationale: "minimal implementation"}
+    risks: []
+    artifacts: [spec.md]
+  implement:
+    summary: "G1: test deps, Clock seam, pendingChallengeCount(), red reproduction (confirmed). G2: strict isBefore purge in createChallenge + 5 FR tests; spec status done."
+    decisions:
+      - {decision: "Private MutableClock in test instead of Mockito", rationale: "spec adds no Mockito"}
+    risks:
+      - "FR-004/005/006 tests pin pre-existing behavior (passed before fix)"
+    artifacts: [work-log.md]
+  test:
+    summary: "mvn -B verify green: 6 tests, 0 failures."
+    decisions: []
+    risks: []
+    artifacts: [test-report.md]
+    exit_code: 0
+    duration_s: 3
+  review:
+    summary: "diff-reviewer: all FRs covered, scope matches spec; 2 MINOR (O(n) purge per unauthenticated /challenge; stale standards entries)."
+    decisions: []
+    risks: ["O(n) purge per /challenge under flood (accepted)"]
+    artifacts: [review.md]
+    blockers: 0
+    majors: 0
+    minors: 2
+    recommendation: MERGE
+  readiness:
+    summary: "5/6 PASS; item 6 WARN: untracked .loom/standards + CLAUDE.md from standards-discovery are not task files."
+    decisions: []
+    risks: []
+    artifacts: [readiness-check.md]
+    checklist_passed: false
+
+gates:
+  spec_approval:     {decision: approved, timestamp: "2026-12-15T10:07:37Z",
+                      notes: "Approved first round; 6 clarifications answered (all recommended options)",
+                      mode: null, signal: null}
+  review_resolution: {decision: accept-as-is, timestamp: "2026-12-15T10:13:51Z",
+                      notes: "0 BLOCKER/0 MAJOR; 2 MINOR accepted (purge cost is spec trade-off; standards refresh after merge)",
+                      mode: null, signal: null,
+                      fixes_applied: [], cycles: 0}
+  go_no_go:          {decision: null, timestamp: null, notes: null,
+                      mode: null, signal: null}
